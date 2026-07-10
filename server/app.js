@@ -35,7 +35,8 @@ app.get('/api/health', async (req, res) => {
             return res.status(500).json({ ok: false, error: 'JWT_SECRET is not set' });
         }
         await prisma.$queryRaw`SELECT 1`;
-        res.json({ ok: true, db: true });
+        const admin = await prisma.user.findUnique({ where: { email: 'admin@ams.com' } });
+        res.json({ ok: true, db: true, admin: Boolean(admin) });
     } catch (err) {
         console.error('Health check failed:', err);
         res.status(500).json({ ok: false, error: err.message });

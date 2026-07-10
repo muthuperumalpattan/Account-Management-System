@@ -5,6 +5,12 @@ import prisma from '../db.js';
 
 const router = express.Router();
 
+const isServerlessRuntime = () => Boolean(
+    process.env.AWS_LAMBDA_FUNCTION_NAME
+    || process.env.NETLIFY
+    || process.env.NETLIFY_DEV,
+);
+
 router.post('/login', async (req, res) => {
     const { email, password } = req.body;
 
@@ -29,7 +35,7 @@ router.post('/login', async (req, res) => {
         console.error('Login error:', err);
         res.status(500).json({
             message: 'Server error',
-            detail: process.env.NETLIFY ? err.message : undefined,
+            detail: isServerlessRuntime() ? err.message : undefined,
         });
     }
 });

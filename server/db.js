@@ -1,6 +1,8 @@
 import dotenv from 'dotenv';
 import { PrismaClient } from '@prisma/client';
-import { PrismaNeonHttp } from '@prisma/adapter-neon';
+import { PrismaNeon } from '@prisma/adapter-neon';
+import { neonConfig } from '@neondatabase/serverless';
+import ws from 'ws';
 
 dotenv.config();
 
@@ -24,7 +26,8 @@ function createPrismaClient() {
     const connectionString = getConnectionString();
 
     if (isServerlessRuntime() && connectionString?.includes('neon.tech')) {
-        const adapter = new PrismaNeonHttp(connectionString, {});
+        neonConfig.webSocketConstructor = ws;
+        const adapter = new PrismaNeon({ connectionString });
         return new PrismaClient({
             adapter,
             log: ['error'],
