@@ -1,11 +1,9 @@
 import express from 'express';
-import pkg from '@prisma/client';
-const { PrismaClient } = pkg;
 import bcrypt from 'bcryptjs';
 import { auth, authorize } from '../middleware/auth.js';
+import prisma from '../db.js';
 
 const router = express.Router();
-const prisma = new PrismaClient();
 
 // Only Admin can manage users
 router.use(auth, authorize('Admin'));

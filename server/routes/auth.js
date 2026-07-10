@@ -1,11 +1,9 @@
 import express from 'express';
-import pkg from '@prisma/client';
-const { PrismaClient } = pkg;
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
+import prisma from '../db.js';
 
 const router = express.Router();
-const prisma = new PrismaClient();
 
 router.post('/login', async (req, res) => {
     const { email, password } = req.body;
@@ -28,7 +26,11 @@ router.post('/login', async (req, res) => {
             user: { id: user.id, name: user.name, email: user.email, role: user.role }
         });
     } catch (err) {
-        res.status(500).json({ message: 'Server error' });
+        console.error('Login error:', err);
+        res.status(500).json({
+            message: 'Server error',
+            detail: process.env.NETLIFY ? err.message : undefined,
+        });
     }
 });
 

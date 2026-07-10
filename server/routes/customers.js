@@ -1,11 +1,9 @@
 import express from 'express';
-import pkg from '@prisma/client';
-const { PrismaClient } = pkg;
 import { auth, authorize } from '../middleware/auth.js';
 import { normalizeEntityPayload } from '../utils/normalizeEntity.js';
+import prisma from '../db.js';
 
 const router = express.Router();
-const prisma = new PrismaClient();
 
 router.use(auth);
 
