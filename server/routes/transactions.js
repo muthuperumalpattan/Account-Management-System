@@ -10,7 +10,7 @@ router.use(auth);
 
 router.get('/', async (req, res) => {
     const { customerId, supplierId } = req.query;
-    let where = {};
+    const where = {};
     if (customerId) where.userId = customerId;
     if (supplierId) where.userId = supplierId;
 

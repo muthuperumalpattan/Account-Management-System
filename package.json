@@ -8,9 +8,10 @@
     "dev:server": "nodemon server/server.js",
     "dev:client": "vite",
     "build": "npx prisma generate && vite build",
+    "build:netlify": "npx prisma generate && vite build",
     "preview": "vite preview",
     "start": "node server/server.js",
-    "render-build": "npm install && npx prisma generate",
+    "postinstall": "npx prisma generate",
     "mobile:build": "npm run build && npx cap sync android",
     "mobile:open": "npx cap open android"
   },
@@ -35,6 +36,7 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.13.1",
+    "serverless-http": "^3.2.0",
     "zustand": "^5.0.11"
   },
   "devDependencies": {

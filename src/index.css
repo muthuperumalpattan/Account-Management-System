@@ -25,12 +25,24 @@ body {
   @apply bg-white rounded-xl shadow-sm border border-slate-100 p-6;
 }
 
+.form-control {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-800 shadow-sm transition-all placeholder:text-slate-400 hover:border-slate-300 focus:outline-none focus:border-primary-9 focus:ring-2 focus:ring-primary-9/15;
+}
+
+.form-control:disabled {
+  @apply bg-slate-50 text-slate-400 cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 transition-all hover:bg-slate-50;
+}
+
 .btn-primary {
-  @apply bg-primary-9 text-white px-4 py-2 rounded-lg hover:opacity-90 transition-all flex items-center justify-center gap-2;
+  @apply bg-primary-9 text-white px-5 py-2.5 rounded-xl hover:opacity-90 transition-all flex items-center justify-center gap-2 text-sm font-semibold shadow-sm shadow-primary-9/20;
 }
 
 .input-field {
-  @apply w-full px-4 py-2 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-primary-9/20 focus:border-primary-9 transition-all;
+  @apply form-control;
 }
 
 .sidebar-link {
@@ -62,4 +74,13 @@ body {
   .card {
     @apply p-4 rounded-lg;
   }
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s ease-in-out infinite;
 }

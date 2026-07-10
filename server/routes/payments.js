@@ -9,7 +9,13 @@ const prisma = new PrismaClient();
 router.use(auth);
 
 router.get('/', async (req, res) => {
+    const { customerId, supplierId } = req.query;
+    const where = {};
+    if (customerId) where.userId = customerId;
+    if (supplierId) where.userId = supplierId;
+
     const payments = await prisma.payment.findMany({
+        where,
         orderBy: { date: 'desc' }
     });
     res.json(payments);

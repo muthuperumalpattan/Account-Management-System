@@ -1,9 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import useAuthStore from '../store/authStore';
 import api from '../services/api';
+import DashboardSkeleton from '../components/skeletons/DashboardSkeleton';
 
 const Dashboard = () => {
     const { user } = useAuthStore();
+    const [loading, setLoading] = useState(true);
     const [stats, setStats] = useState({
         totalCustomers: 0,
         totalSuppliers: 0,
@@ -19,6 +21,7 @@ const Dashboard = () => {
 
     const fetchStats = async () => {
         try {
+            setLoading(true);
             const [cust, supp, trans, pay] = await Promise.all([
                 api.get('/customers'),
                 api.get('/suppliers'),
@@ -47,8 +50,12 @@ const Dashboard = () => {
             });
         } catch (err) {
             console.error('Error fetching stats', err);
+        } finally {
+            setLoading(false);
         }
     };
+
+    if (loading) return <DashboardSkeleton />;
 
     const StatCard = ({ title, value, icon, color }) => (
         <div className="card flex items-center gap-4 transition-all hover:shadow-md hover:-translate-y-1">

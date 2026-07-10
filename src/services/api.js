@@ -8,8 +8,17 @@ const api = axios.create({
 
 console.log('API Base URL:', api.defaults.baseURL);
 
+const MUTATION_METHODS = ['post', 'put', 'patch', 'delete'];
+
+const shouldTrackLoading = (config) => {
+    if (!config || config.skipGlobalLoading) return false;
+    return MUTATION_METHODS.includes(config.method?.toLowerCase());
+};
+
 api.interceptors.request.use((config) => {
-    useLoadingStore.getState().startLoading();
+    if (shouldTrackLoading(config)) {
+        useLoadingStore.getState().startLoading();
+    }
     const token = localStorage.getItem('token');
     console.log(`Making request to: ${config.url} (Full URL: ${config.baseURL}${config.url})`);
     if (token) {
@@ -17,16 +26,22 @@ api.interceptors.request.use((config) => {
     }
     return config;
 }, (error) => {
-    useLoadingStore.getState().stopLoading();
+    if (shouldTrackLoading(error.config)) {
+        useLoadingStore.getState().stopLoading();
+    }
     console.error('Request error:', error);
     return Promise.reject(error);
 });
 
 api.interceptors.response.use((response) => {
-    useLoadingStore.getState().stopLoading();
+    if (shouldTrackLoading(response.config)) {
+        useLoadingStore.getState().stopLoading();
+    }
     return response;
 }, (error) => {
-    useLoadingStore.getState().stopLoading();
+    if (shouldTrackLoading(error.config)) {
+        useLoadingStore.getState().stopLoading();
+    }
     const errorDetails = {
         message: error.message,
         code: error.code,
@@ -37,7 +52,7 @@ api.interceptors.response.use((response) => {
     };
     console.error('Network/API Error Details:', errorDetails);
 
-    if (error.config?.baseURL?.includes('your-render-url') || error.config?.baseURL === '/api') {
+    if (error.config?.baseURL?.includes('your-render-url')) {
         alert(`CONFIG ERROR: App using invalid URL: ${error.config?.baseURL}. Check .env.`);
     } else if (error.message === 'Network Error') {
         alert(`NETWORK ERROR: Cannot reach ${error.config?.baseURL || 'server'}. Is internet on? Is the API URL https? Details: ${error.code || 'None'}`);
